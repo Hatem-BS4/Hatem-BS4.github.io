@@ -11,6 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hatem Ben Salha — mechatronics engineering student at INSAT. CAD, PCB design, embedded systems and autonomous robotics, with Eurobot 2026 World Finals experience.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
   <title>Hatem Ben Salha — Mechatronics &amp; Embedded Engineering</title>
   <script>
     /* Runs before first paint: enables motion styles and restores a saved theme. */
@@ -601,8 +602,8 @@
     @media (max-width: 700px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
-    /* Five project cards: the flagship spans both columns so the remaining
-       four keep a balanced 2×2 rhythm instead of leaving an orphan. */
+    /* Featured project cards span both columns; the remaining four keep a
+       balanced 2×2 rhythm instead of leaving an orphan card. */
     .project-featured { grid-column: 1 / -1; }
     .project-featured p { max-width: 78ch; }
 
@@ -1099,6 +1100,28 @@
               achieving a 100% mission success rate.
             </p>
             <div class="tags"><span class="tag">ROS2</span><span class="tag">STM32</span><span class="tag">Raspberry Pi 5</span><span class="tag">Eurobot</span></div>
+          </article>
+          <article class="card project-featured motion-lift">
+            <p class="project-meta">IoT · Personal professional project</p>
+            <h3>Real-Time Air Quality Monitoring System</h3>
+            <p>
+              An end-to-end IoT system for indoor environmental health: an ESP32
+              reads an MQ135 gas sensor for air quality and CO<sub>2</sub> plus a
+              DHT22 for temperature and humidity, then streams the readings over
+              Wi-Fi into InfluxDB for high-frequency time-series storage.
+            </p>
+            <p>
+              Two clients sit on top of that pipeline — a web dashboard for
+              real-time deep-dive visualization and a custom Android APK for
+              room metrics on the go — with automated email alerts that fire as
+              soon as air quality drops below healthy thresholds.
+            </p>
+            <p>
+              The interesting engineering was in the edges: tuning sensor
+              polling, shaping time-series data for fast queries, and keeping
+              hardware, database, and cross-platform clients in sync.
+            </p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">MQ135</span><span class="tag">DHT22</span><span class="tag">InfluxDB</span><span class="tag">Web dashboard</span><span class="tag">Android</span><span class="tag">Email alerts</span><span class="tag">IoT</span></div>
           </article>
           <article class="card motion-lift">
             <p class="project-meta">Internship project · Maker Skills</p>
