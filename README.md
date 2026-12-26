@@ -4,11 +4,12 @@ Source code of my personal portfolio website — **[hatem-bs4.github.io](https:/
 
 The site presents who I am, what I study, what I've built and how to reach me:
 
-- **About me** — mechatronics engineering student at INSAT, Tunis
-- **Skills & tools** — PCB design, embedded systems, CAD, programming
+- **About me** — mechatronics engineering student at INSAT, CSWP-certified in SOLIDWORKS
+- **Skills & tools** — CAD & 3D printing, PCB design & fabrication, embedded systems, creative media
 - **Experience** — internships and teaching
-- **Projects** — Eurobot 2026 custom PCBs, LED matrix controller, FPV RC car, air quality monitor and more
+- **Projects** — Eurobot 2026 robot & custom PCBs, air quality monitor, FPV RC car, CAD competition winning design and more
 - **Contact** — email, LinkedIn and GitHub
+- **CV** — downloadable one-page CV (`Hatem_Ben_Salha_CV.pdf`)
 
 ## Tech
 
@@ -24,6 +25,7 @@ The site presents who I am, what I study, what I've built and how to reach me:
 | --- | --- |
 | `index.html` | The whole site — markup, styles and scripts |
 | `logo.png` | Personal logo |
+| `Hatem_Ben_Salha_CV.pdf` | One-page CV (English, no phone number) |
 
 ## Run locally
 
