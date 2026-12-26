@@ -16,7 +16,7 @@ The site presents who I am, what I study, what I've built and how to reach me:
 
 - Single-file, dependency-free **HTML + CSS + JavaScript** (`index.html`)
 - No frameworks, no build step, no external requests
-- **Visual cards** in `assets/` — the same WebP cards and logos used on my GitHub profile README
+- **Visual cards** in `assets/` — the same WebP cards and logos used on my GitHub profile README, plus the GitHub profile portrait in the hero
 - Light/dark theme following the system (`prefers-color-scheme`) with a manual toggle saved in `localStorage`
 - Scroll-based reveal animations (composited transforms/opacity only), keyboard accessible, responsive down to 320 px, respects `prefers-reduced-motion`
 - Print styles keep all revealed content visible on paper
@@ -27,7 +27,7 @@ The site presents who I am, what I study, what I've built and how to reach me:
 | File | Description |
 | --- | --- |
 | `index.html` | The whole site — markup, styles and scripts |
-| `assets/` | WebP visual cards (projects, skills, awards, Eurobot, footer CTA) and theme-aware PNG logos |
+| `assets/` | WebP visual cards (projects, skills, awards, footer CTA), the hero profile portrait and theme-aware PNG logos |
 | `logo.png` | Personal logo |
 | `Hatem_Ben_Salha_CV.pdf` | One-page CV (English, no phone number) |
 

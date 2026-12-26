@@ -748,9 +748,14 @@
         radial-gradient(closest-side at 28% 72%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 72%);
       filter: blur(26px);
     }
-    .hero-card {
+    .hero-frame {
       position: relative;
       z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin-inline: auto;
+    }
+    .hero-card {
       margin: 0;
       border-radius: 24px;
     }
@@ -758,7 +763,10 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
       border-radius: 24px;
+      box-shadow: var(--shadow-lift);
     }
     .hero-monogram {
       position: absolute;
@@ -776,32 +784,6 @@
       transform: rotate(-4deg);
     }
     .hero-monogram .logo { width: 68px; height: 68px; object-fit: contain; }
-    .hero-chip {
-      position: absolute;
-      z-index: 3;
-      right: -0.35rem;
-      bottom: 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0.85rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lift);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgb(34 197 94 / 0.2);
-      flex: none;
-    }
 
     @media (max-width: 940px) {
       .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -815,7 +797,6 @@
       .hero-visual { padding: 1.1rem 0 1.5rem; }
       .hero-monogram { width: 68px; height: 68px; border-radius: 19px; left: -0.35rem; top: 0; }
       .hero-monogram .logo { width: 52px; height: 52px; }
-      .hero-chip { right: 0; bottom: 0.2rem; font-size: 0.74rem; padding: 0.42rem 0.7rem; }
       .hero-actions .btn { flex: 1 1 auto; }
     }
 
@@ -1383,14 +1364,15 @@
 
         <div class="hero-visual reveal-scale" style="--reveal-delay: 180ms">
           <div class="hero-halo" aria-hidden="true"></div>
-          <figure class="hero-card">
-            <img src="assets/project-eurobot.webp" width="960" height="540" fetchpriority="high" alt="Eurobot 2026 robot — HRISSA from Aerobotix INSAT, 1st place in the national senior qualifications">
-          </figure>
-          <div class="hero-monogram" aria-hidden="true">
-            <img class="logo logo-light" src="assets/logo-light.png" width="68" height="68" alt="">
-            <img class="logo logo-dark" src="assets/logo-dark.png" width="68" height="68" alt="">
+          <div class="hero-frame">
+            <figure class="hero-card">
+              <img src="assets/hatem-portrait.webp" width="920" height="920" fetchpriority="high" alt="Portrait of Hatem Ben Salha — GitHub profile picture">
+            </figure>
+            <div class="hero-monogram" aria-hidden="true">
+              <img class="logo logo-light" src="assets/logo-light.png" width="68" height="68" alt="">
+              <img class="logo logo-dark" src="assets/logo-dark.png" width="68" height="68" alt="">
+            </div>
           </div>
-          <div class="hero-chip"><span class="pulse" aria-hidden="true"></span>Open to internships</div>
         </div>
       </div>
     </section>
