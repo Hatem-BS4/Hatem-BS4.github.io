@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Personal portfolio — single-file, dependency-free.
-  Content sourced from Hatem's CV, public GitHub profile, and project notes.
+  Visual cards live in ./assets (the same WebP cards used on the GitHub profile README).
   TODO before publishing:
     - If you want a custom domain, add a CNAME file for GitHub Pages.
 -->
@@ -10,8 +10,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hatem Ben Salha — mechatronics engineering student at INSAT. CAD &amp; 3D printing, PCB design &amp; fabrication, embedded systems and autonomous robotics, with Eurobot 2026 World Finals experience.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f2f5fb">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='%23ff6a3d' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
   <title>Hatem Ben Salha — Mechatronics &amp; Embedded Engineering</title>
   <script>
     /* Runs before first paint: enables motion styles and restores a saved theme. */
@@ -25,46 +25,57 @@
     })();
   </script>
   <style>
+    /* ============================================================
+       Theme tokens — deep navy cards + orange/blue accents,
+       matching the GitHub profile visuals. Light & dark aware.
+       ============================================================ */
     :root {
       color-scheme: light;
-      --bg: #ffffff;
-      --surface: #f6f8fa;
-      --surface-hover: #eef2f7;
-      --text: #1f2933;
-      --muted: #5b6773;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #dbeafe;
-      --accent-ink: #ffffff;
-      --tag-text: #1e40af;
-      --border: #e2e6ea;
-      --radius: 16px;
+      --bg: #f2f5fb;
+      --surface: #ffffff;
+      --surface-2: #f7f9fe;
+      --surface-hover: #eef3fc;
+      --text: #0c1a30;
+      --muted: #4d5f7c;
+      --border: #dbe4f2;
+      --border-strong: #c3d1e6;
+      --accent: #ff6a3d;
+      --accent-text: #b54018;
+      --accent-ink: #081120;
+      --accent-soft: #ffe7dd;
+      --blue: #2563eb;
+      --blue-soft: #e5edff;
+      --link: #1d4ed8;
+      --tag-text: #1e3a8a;
+      --mono-bg: #ffffff;
+      --header-bg: rgba(242, 245, 251, 0.82);
+      --grid-line: rgba(30, 64, 175, 0.055);
+      --radius: 22px;
+      --radius-sm: 14px;
       --max-width: 1080px;
-      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 
-      /* Layered elevation (pure-black alpha rings + soft depth) */
       --shadow-border:
-        0 0 0 1px rgb(0 0 0 / 0.06),
-        0 1px 2px -1px rgb(0 0 0 / 0.06),
-        0 2px 4px 0 rgb(0 0 0 / 0.04);
+        0 0 0 1px rgb(12 26 48 / 0.07),
+        0 1px 2px -1px rgb(12 26 48 / 0.06),
+        0 2px 4px 0 rgb(12 26 48 / 0.04);
       --shadow-border-hover:
-        0 0 0 1px rgb(0 0 0 / 0.09),
-        0 1px 2px -1px rgb(0 0 0 / 0.09),
-        0 2px 4px 0 rgb(0 0 0 / 0.05);
+        0 0 0 1px rgb(12 26 48 / 0.10),
+        0 2px 6px 0 rgb(12 26 48 / 0.06);
       --shadow-lift:
-        0 0 0 1px rgb(0 0 0 / 0.08),
-        0 12px 28px -12px rgb(15 23 42 / 0.26),
-        0 4px 10px -6px rgb(15 23 42 / 0.12);
+        0 0 0 1px rgb(12 26 48 / 0.08),
+        0 18px 36px -18px rgb(12 26 48 / 0.28),
+        0 6px 14px -8px rgb(12 26 48 / 0.12);
       --shadow-primary:
         0 1px 2px rgb(0 0 0 / 0.16),
-        0 6px 16px -8px rgb(37 99 235 / 0.55);
+        0 10px 22px -10px rgb(255 106 61 / 0.58);
       --shadow-primary-hover:
         0 1px 2px rgb(0 0 0 / 0.18),
-        0 8px 20px -8px rgb(37 99 235 / 0.65);
+        0 14px 26px -10px rgb(255 106 61 / 0.68);
 
-      --hero-glow: color-mix(in srgb, var(--accent) 11%, transparent);
-      --hero-glow-2: color-mix(in srgb, var(--accent) 6%, transparent);
+      --hero-glow: color-mix(in srgb, var(--accent) 16%, transparent);
+      --hero-glow-2: color-mix(in srgb, var(--blue) 14%, transparent);
 
       /* Motion tokens */
       --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -80,67 +91,126 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #0b1120;
-        --surface: #111a2e;
-        --surface-hover: #16213a;
-        --text: #e5e9f0;
-        --muted: #9aa7b8;
-        --accent: #60a5fa;
-        --accent-hover: #7db3fb;
-        --accent-soft: #1e3a5f;
-        --accent-ink: #0b1120;
-        --tag-text: #bfdbfe;
-        --border: #1f2c44;
-        --shadow-border: 0 0 0 1px rgb(255 255 255 / 0.08);
-        --shadow-border-hover: 0 0 0 1px rgb(255 255 255 / 0.14);
+        --bg: #070c18;
+        --surface: #0e172b;
+        --surface-2: #12203a;
+        --surface-hover: #162744;
+        --text: #eef4ff;
+        --muted: #9fb2d1;
+        --border: rgba(148, 180, 255, 0.16);
+        --border-strong: rgba(148, 180, 255, 0.28);
+        --accent: #ff7a4d;
+        --accent-text: #ff9a78;
+        --accent-ink: #081120;
+        --accent-soft: rgba(255, 122, 77, 0.16);
+        --blue: #6aa8ff;
+        --blue-soft: #132446;
+        --link: #7db3ff;
+        --tag-text: #cfe0ff;
+        --mono-bg: #0d1729;
+        --header-bg: rgba(7, 12, 24, 0.82);
+        --grid-line: rgba(140, 175, 255, 0.065);
+        --shadow-border:
+          0 0 0 1px rgba(148, 180, 255, 0.15),
+          0 1px 2px 0 rgb(0 0 0 / 0.3);
+        --shadow-border-hover:
+          0 0 0 1px rgba(148, 180, 255, 0.28),
+          0 2px 6px 0 rgb(0 0 0 / 0.3);
         --shadow-lift:
-          0 0 0 1px rgb(255 255 255 / 0.14),
-          0 16px 32px -16px rgb(0 0 0 / 0.75);
+          0 0 0 1px rgba(148, 180, 255, 0.22),
+          0 22px 46px -20px rgb(0 0 0 / 0.85);
         --shadow-primary:
           0 1px 2px rgb(0 0 0 / 0.4),
-          0 6px 16px -8px rgb(96 165 250 / 0.45);
+          0 10px 24px -10px rgb(255 122 77 / 0.5);
         --shadow-primary-hover:
           0 1px 2px rgb(0 0 0 / 0.5),
-          0 8px 20px -8px rgb(96 165 250 / 0.55);
-        --hero-glow: color-mix(in srgb, var(--accent) 16%, transparent);
-        --hero-glow-2: color-mix(in srgb, var(--accent) 8%, transparent);
+          0 14px 28px -10px rgb(255 122 77 / 0.62);
+        --hero-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+        --hero-glow-2: color-mix(in srgb, var(--blue) 16%, transparent);
       }
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0b1120;
-      --surface: #111a2e;
-      --surface-hover: #16213a;
-      --text: #e5e9f0;
-      --muted: #9aa7b8;
-      --accent: #60a5fa;
-      --accent-hover: #7db3fb;
-      --accent-soft: #1e3a5f;
-      --accent-ink: #0b1120;
-      --tag-text: #bfdbfe;
-      --border: #1f2c44;
-      --shadow-border: 0 0 0 1px rgb(255 255 255 / 0.08);
-      --shadow-border-hover: 0 0 0 1px rgb(255 255 255 / 0.14);
+      --bg: #070c18;
+      --surface: #0e172b;
+      --surface-2: #12203a;
+      --surface-hover: #162744;
+      --text: #eef4ff;
+      --muted: #9fb2d1;
+      --border: rgba(148, 180, 255, 0.16);
+      --border-strong: rgba(148, 180, 255, 0.28);
+      --accent: #ff7a4d;
+      --accent-text: #ff9a78;
+      --accent-ink: #081120;
+      --accent-soft: rgba(255, 122, 77, 0.16);
+      --blue: #6aa8ff;
+      --blue-soft: #132446;
+      --link: #7db3ff;
+      --tag-text: #cfe0ff;
+      --mono-bg: #0d1729;
+      --header-bg: rgba(7, 12, 24, 0.82);
+      --grid-line: rgba(140, 175, 255, 0.065);
+      --shadow-border:
+        0 0 0 1px rgba(148, 180, 255, 0.15),
+        0 1px 2px 0 rgb(0 0 0 / 0.3);
+      --shadow-border-hover:
+        0 0 0 1px rgba(148, 180, 255, 0.28),
+        0 2px 6px 0 rgb(0 0 0 / 0.3);
       --shadow-lift:
-        0 0 0 1px rgb(255 255 255 / 0.14),
-        0 16px 32px -16px rgb(0 0 0 / 0.75);
+        0 0 0 1px rgba(148, 180, 255, 0.22),
+        0 22px 46px -20px rgb(0 0 0 / 0.85);
       --shadow-primary:
         0 1px 2px rgb(0 0 0 / 0.4),
-        0 6px 16px -8px rgb(96 165 250 / 0.45);
+        0 10px 24px -10px rgb(255 122 77 / 0.5);
       --shadow-primary-hover:
         0 1px 2px rgb(0 0 0 / 0.5),
-        0 8px 20px -8px rgb(96 165 250 / 0.55);
-      --hero-glow: color-mix(in srgb, var(--accent) 16%, transparent);
-      --hero-glow-2: color-mix(in srgb, var(--accent) 8%, transparent);
+        0 14px 28px -10px rgb(255 122 77 / 0.62);
+      --hero-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+      --hero-glow-2: color-mix(in srgb, var(--blue) 16%, transparent);
     }
+
+    /* ---- Logo switching: dark mark on light, white mark on dark ---- */
+    .logo { display: block; width: auto; }
+    .logo-dark { display: none; }
+    :root[data-theme="dark"] .logo-light { display: none; }
+    :root[data-theme="dark"] .logo-dark { display: block; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .logo-light { display: none; }
+      :root:not([data-theme="light"]) .logo-dark { display: block; }
+    }
+
+    /* ---- Accessibility helpers ---- */
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -100px;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      transition: top var(--motion-fast) var(--motion-ease-out);
+    }
+    .skip-link:focus { top: 0.75rem; text-decoration: none; }
 
     /* ---- Motion utilities (dependency-free, composited only) ---- */
     .js .reveal,
     .js .reveal-fade,
-    .js .reveal-scale {
-      opacity: 0;
-    }
+    .js .reveal-scale { opacity: 0; }
     .js .reveal.is-visible,
     .js .reveal-fade.is-visible,
     .js .reveal-scale.is-visible {
@@ -163,13 +233,11 @@
       to { opacity: 1; }
     }
     @keyframes motion-reveal-scale {
-      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
       to { opacity: 1; transform: none; }
     }
 
-    .js [data-stagger] > * {
-      opacity: 0;
-    }
+    .js [data-stagger] > * { opacity: 0; }
     .js [data-stagger].is-visible > * {
       opacity: 1;
       animation: motion-reveal var(--motion-slow) var(--motion-ease-out) backwards;
@@ -191,8 +259,20 @@
     .motion-press {
       transition: transform var(--motion-fast) var(--motion-ease-out);
     }
-    .motion-press:active {
-      transform: scale(0.96);
+    .motion-press:active { transform: scale(0.96); }
+
+    /* Showcase art lifts on hover without wrapping the caption in a shadow */
+    .media-lift img {
+      transition:
+        transform var(--motion-dur) var(--motion-ease-out),
+        filter var(--motion-dur) var(--motion-ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .media-lift:hover img,
+      a.media-lift:focus-visible img {
+        transform: translateY(-4px);
+        filter: drop-shadow(0 18px 24px rgb(3 8 20 / 0.38));
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -209,7 +289,7 @@
       height: 3px;
       transform-origin: 0 50%;
       transform: scaleX(0);
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--accent), var(--blue));
       pointer-events: none;
       z-index: 50;
     }
@@ -241,6 +321,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: clip;
     }
 
     ::selection {
@@ -248,7 +329,7 @@
       color: var(--text);
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     :focus-visible {
@@ -266,11 +347,11 @@
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      -webkit-backdrop-filter: blur(12px) saturate(1.4);
-      backdrop-filter: blur(12px) saturate(1.4);
+      z-index: 20;
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
       background: var(--bg);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
 
@@ -290,15 +371,26 @@
     .brand {
       display: inline-flex;
       align-items: center;
+      gap: 0.55rem;
       min-height: 44px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: var(--text);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       transition: color var(--motion-fast) var(--motion-ease-out);
     }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--mono-bg);
+      box-shadow: var(--shadow-border);
+    }
+    .brand-mark .logo { width: 30px; height: 30px; object-fit: contain; }
     @media (hover: hover) and (pointer: fine) {
-      .brand:hover { text-decoration: none; color: var(--accent); }
+      .brand:hover { text-decoration: none; color: var(--accent-text); }
     }
 
     .nav-links {
@@ -408,6 +500,8 @@
         padding: 0.3rem 0 0.35rem;
       }
       .brand { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark .logo { width: 26px; height: 26px; }
       .nav-menu {
         grid-column: 1 / -1;
         grid-row: 2;
@@ -431,7 +525,7 @@
     /* ---- Sections & type ---- */
     section {
       padding: clamp(3.75rem, 8vw, 5.25rem) 0;
-      scroll-margin-top: 72px;
+      scroll-margin-top: 76px;
     }
     section + section { border-top: 1px solid var(--border); }
 
@@ -446,7 +540,7 @@
       letter-spacing: 0.1em;
       line-height: 1.5;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .eyebrow::before {
       content: "";
@@ -455,8 +549,8 @@
       height: 6px;
       margin-top: 0.45em;
       border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
     h1, h2, h3 {
@@ -464,27 +558,62 @@
       letter-spacing: -0.025em;
       margin-top: 0;
       text-wrap: balance;
+      color: var(--text);
     }
     h1 {
-      font-size: clamp(2.25rem, 5.4vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin-bottom: 1rem;
+      font-size: clamp(2.5rem, 5.6vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.85rem;
     }
     h2 {
-      font-size: clamp(1.65rem, 3vw, 2.1rem);
-      margin-bottom: 1.6rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
     }
-    h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.4rem; }
 
     p, li { text-wrap: pretty; }
     p { margin-top: 0; color: var(--muted); }
+
+    .section-head { margin-bottom: 2rem; }
+    .section-head h2 { margin-bottom: 0.75rem; }
+    .section-lead {
+      max-width: 62ch;
+      font-size: 1.01rem;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+    .split-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+    }
+    .split-head > div { max-width: 40rem; }
+    .split-head > div h2 { margin-bottom: 0; }
+    .split-head > .section-lead { max-width: 36ch; }
+
+    .inline-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color var(--motion-fast) var(--motion-ease-out);
+    }
+    .inline-link:hover {
+      text-decoration-color: currentColor;
+    }
 
     /* ---- Hero ---- */
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(4rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 5rem);
+      padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3.25rem, 7vw, 5rem);
     }
     .hero::before {
       content: "";
@@ -492,19 +621,90 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(42rem 22rem at 16% 0%, var(--hero-glow), transparent 70%),
-        radial-gradient(30rem 18rem at 86% 12%, var(--hero-glow-2), transparent 72%);
+        radial-gradient(44rem 26rem at 88% 6%, var(--hero-glow), transparent 70%),
+        radial-gradient(38rem 24rem at 6% 4%, var(--hero-glow-2), transparent 72%);
     }
-    .hero > .container { position: relative; }
-    .hero .lead { font-size: 1.15rem; max-width: 60ch; }
-    .hero .lead strong {
-      display: block;
-      margin-bottom: 0.35rem;
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 25%, #000 15%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 85% at 50% 25%, #000 15%, transparent 78%);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .hero-copy > * { min-width: 0; }
+    .hero-role {
+      margin: -0.15rem 0 0.55rem;
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
       color: var(--text);
-      font-weight: 600;
-      font-size: 1.24rem;
-      letter-spacing: -0.01em;
     }
+    .hero-role span { color: var(--accent-text); margin: 0 0.2em; }
+    .hero-tagline {
+      margin: 0 0 0.95rem;
+      font-size: clamp(1.12rem, 2vw, 1.3rem);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--accent-text);
+    }
+    .hero .lead {
+      font-size: 1.03rem;
+      max-width: 56ch;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.65rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.6rem;
+      margin: 1.15rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 36px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 65%, transparent);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition:
+        color var(--motion-fast) var(--motion-ease-out),
+        border-color var(--motion-fast) var(--motion-ease-out),
+        background-color var(--motion-fast) var(--motion-ease-out);
+    }
+    .hero-links a:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+      text-decoration: none;
+    }
+    .hero-links svg { width: 15px; height: 15px; flex: none; }
 
     .hero-meta {
       display: flex;
@@ -514,7 +714,7 @@
       padding: 0;
       list-style: none;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
     .hero-meta li {
@@ -533,11 +733,90 @@
       background: var(--accent);
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2rem;
+    .hero-visual {
+      position: relative;
+      padding: 1.5rem 0 1.7rem;
+      min-width: 0;
+    }
+    .hero-halo {
+      position: absolute;
+      inset: 6% -7% 2% -5%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side at 64% 42%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%),
+        radial-gradient(closest-side at 28% 72%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 72%);
+      filter: blur(26px);
+    }
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      border-radius: 24px;
+    }
+    .hero-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+    }
+    .hero-monogram {
+      position: absolute;
+      z-index: 3;
+      left: -0.7rem;
+      top: 0.25rem;
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: var(--mono-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lift);
+      transform: rotate(-4deg);
+    }
+    .hero-monogram .logo { width: 68px; height: 68px; object-fit: contain; }
+    .hero-chip {
+      position: absolute;
+      z-index: 3;
+      right: -0.35rem;
+      bottom: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lift);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgb(34 197 94 / 0.2);
+      flex: none;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual {
+        width: 100%;
+        max-width: 560px;
+        margin-inline: auto;
+      }
+    }
+    @media (max-width: 520px) {
+      .hero-visual { padding: 1.1rem 0 1.5rem; }
+      .hero-monogram { width: 68px; height: 68px; border-radius: 19px; left: -0.35rem; top: 0; }
+      .hero-monogram .logo { width: 52px; height: 52px; }
+      .hero-chip { right: 0; bottom: 0.2rem; font-size: 0.74rem; padding: 0.42rem 0.7rem; }
+      .hero-actions .btn { flex: 1 1 auto; }
     }
 
     /* ---- Buttons ---- */
@@ -545,11 +824,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.45rem;
       min-height: 44px;
       padding: 0.55rem 1.2rem;
       border-radius: 999px;
+      font-family: var(--font-sans);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       line-height: 1.2;
       background: var(--surface);
       color: var(--text);
@@ -561,13 +842,15 @@
         color var(--motion-fast) var(--motion-ease-out);
     }
     .btn:hover { text-decoration: none; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
     @media (hover: hover) and (pointer: fine) {
       .btn:hover {
         transform: translateY(-1px);
+        background: var(--surface-hover);
         box-shadow: var(--shadow-border-hover);
       }
       .btn-primary:hover {
-        background: var(--accent-hover);
+        background: var(--accent);
         box-shadow: var(--shadow-primary-hover);
       }
     }
@@ -579,34 +862,7 @@
       box-shadow: var(--shadow-primary);
     }
 
-    /* ---- Grids & cards ---- */
-    .grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-    }
-
-    /* Four skill cards: keep a balanced 4×1 / 2×2 / 1×4 rhythm instead of
-       leaving a single orphan card on a three-column row. */
-    @media (min-width: 1024px) {
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (max-width: 1023px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 639px) {
-      .grid-4 { grid-template-columns: 1fr; }
-    }
-
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 700px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    /* Featured project cards span both columns; the remaining four keep a
-       balanced 2×2 rhythm instead of leaving an orphan card. */
-    .project-featured { grid-column: 1 / -1; }
-    .project-featured p { max-width: 78ch; }
-
+    /* ---- Surfaces & tags ---- */
     .card {
       --motion-lift-shadow: var(--shadow-lift);
       background: var(--surface);
@@ -614,7 +870,6 @@
       padding: 1.4rem;
       box-shadow: var(--shadow-border);
     }
-
     .card p { margin-bottom: 0; font-size: 0.95rem; }
     .card p + p { margin-top: 0.65rem; }
     .card ul {
@@ -630,112 +885,242 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-top: 0.9rem;
+      margin-top: 0.95rem;
     }
-
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       line-height: 1.4;
-      padding: 0.22rem 0.6rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: var(--blue-soft);
       color: var(--tag-text);
+      border: 1px solid color-mix(in srgb, var(--blue) 16%, transparent);
     }
 
-    /* ---- Stats band ---- */
-    .stats-band {
-      padding: clamp(1.75rem, 4vw, 2.5rem) 0;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin: 0;
-    }
-    .stat {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-border);
-      padding: 1.05rem 1.2rem;
-    }
-    .stat dt {
-      font-size: clamp(1.45rem, 3vw, 1.85rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-    .stat dd {
-      margin: 0.35rem 0 0;
-      font-size: 0.86rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-    @media (max-width: 760px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 360px) {
-      .stats { grid-template-columns: 1fr; }
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 0.45rem;
     }
 
-    /* ---- About & education ---- */
+    /* ---- About ---- */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: clamp(1.25rem, 3vw, 2.5rem);
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 3.5vw, 3rem);
       align-items: start;
     }
-    .about-copy p + p { margin-top: 0.95rem; }
-    .about-side { display: grid; gap: 1rem; }
-    .edu-meta {
-      margin-top: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+    .about-copy p { font-size: 1.01rem; line-height: 1.75; }
+    .about-copy p + p { margin-top: 1rem; }
+    .about-copy strong { color: var(--text); font-weight: 600; }
+    .about-points {
+      list-style: none;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.95rem;
       color: var(--muted);
     }
-    .card .interests {
-      margin-top: 0.85rem;
-      font-size: 0.88rem;
-    }
-    @media (max-width: 820px) {
-      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    }
-
-    /* ---- Languages ---- */
-    .languages {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem 1rem;
-      margin-top: 1rem;
-      padding: 1rem 1.25rem;
+    .about-points li { display: flex; align-items: flex-start; gap: 0.6rem; }
+    .about-points span {
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
       background: var(--surface);
-      border-radius: var(--radius);
       box-shadow: var(--shadow-border);
+      font-size: 0.82rem;
+      line-height: 1;
     }
-    .languages-label {
+    .about-main { min-width: 0; }
+    .about-side { display: grid; gap: 1rem; align-content: start; }
+    .about-side .card { padding: 1.3rem 1.4rem; }
+    .edu-meta {
+      margin-top: 0.55rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .card .interests { margin-top: 0.75rem; font-size: 0.86rem; }
+    .about-lang { margin-top: 1rem; padding: 1.1rem 1.25rem 1.2rem; }
+    .about-lang .lang-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.6rem 0 0;
+      padding: 0;
+    }
+    .about-lang .lang-grid li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      margin: 0;
+      padding: 0.55rem 0.7rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .about-lang .lang-grid strong {
+      color: var(--text);
       font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 0.86rem;
+    }
+    @media (max-width: 560px) {
+      .about-lang .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .about-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .about-side { grid-template-columns: 1fr; }
+    }
+
+    /* ---- Eurobot spotlight ---- */
+    .eurobot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(1.25rem, 2.5vw, 1.9rem);
+      align-items: start;
+    }
+    .eurobot-team { margin: 0; }
+    .eurobot-team img,
+    .eurobot-results img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+    }
+    .eurobot-team figcaption {
+      margin-top: 0.8rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .eurobot-side { display: grid; gap: 1rem; }
+    .eurobot-results { margin: 0; }
+    .eurobot-card { padding: 1.5rem; }
+    .eurobot-card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .eurobot-card p { font-size: 0.95rem; }
+    .eurobot-card p + p { margin-top: 0.65rem; }
+    .eurobot-card .card-link { margin-top: 1rem; font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .eurobot-grid { grid-template-columns: 1fr; }
+      .eurobot-team { max-width: 620px; }
+    }
+
+    /* ---- Visual showcase grids (skills, projects, awards) ---- */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.4rem, 2.6vw, 2rem);
+      align-items: start;
+    }
+    .showcase { margin: 0; min-width: 0; }
+    .showcase > img,
+    .project-media img,
+    .award img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .project-media { display: block; border-radius: 18px; }
+    .project-body { padding: 0.95rem 0.25rem 0; }
+    .project-body h3 { font-size: 1.16rem; margin-bottom: 0.4rem; }
+    .project-body > p { font-size: 0.94rem; line-height: 1.65; margin-bottom: 0; }
+    .project-link { margin-top: 0.7rem; font-size: 0.9rem; }
+    .project-note {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .lang-list {
+
+    .skill-grid { gap: clamp(1.1rem, 2.2vw, 1.65rem); }
+    .skill-grid .showcase img { border-radius: 18px; }
+
+    .awards-grid { gap: clamp(1.25rem, 2.4vw, 1.8rem); }
+    .award figcaption { padding: 0.95rem 0.25rem 0; }
+    .award figcaption h3 { font-size: 1.08rem; margin-bottom: 0.35rem; }
+    .award figcaption p { font-size: 0.93rem; line-height: 1.62; margin-bottom: 0; }
+
+    @media (max-width: 760px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- Tech stack panel ---- */
+    .stack-panel {
+      margin-top: 1.6rem;
+      padding: 1.2rem 1.5rem 1.3rem;
+    }
+    .stack-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem 0.85rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.9rem;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .stack-group:first-child { border-top: 0; padding-top: 0.1rem; }
+    .stack-label {
+      flex: none;
+      min-width: 9.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
       color: var(--muted);
     }
-    .lang-list li { display: inline-flex; align-items: baseline; gap: 0.35rem; }
-    .lang-list strong { color: var(--text); font-weight: 600; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .tech i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot, var(--blue));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--dot, var(--blue)) 22%, transparent);
+    }
+    .stack-note {
+      margin: 0.55rem 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    @media (max-width: 560px) {
+      .stack-panel { padding: 1rem 1.1rem 1.15rem; }
+      .stack-label { min-width: 0; width: 100%; }
+    }
 
     /* ---- Experience timeline ---- */
     .timeline {
@@ -764,12 +1149,12 @@
       content: "";
       position: absolute;
       left: -1.5rem;
-      top: 1.45rem;
+      top: 1.5rem;
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px var(--bg);
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
     }
     .item-head {
       display: flex;
@@ -782,36 +1167,71 @@
     .item-head h3 { margin: 0; }
     .item-date {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
     .timeline-item ul { margin-top: 0.4rem; }
 
-    /* ---- Projects ---- */
-    .project-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
     /* ---- Contact ---- */
+    .contact {
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(36rem 22rem at 18% 85%, var(--hero-glow-2), transparent 72%),
+        radial-gradient(38rem 22rem at 84% 12%, var(--hero-glow), transparent 72%);
+    }
+    .contact-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .contact .section-head { margin-bottom: 1.5rem; }
+    .contact .section-head h2 { margin-bottom: 0; }
+    .contact-cta {
+      margin: 0 0 1.15rem;
+      width: 100%;
+      max-width: 700px;
+    }
+    .contact-cta img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+    }
+    .contact-copy { max-width: 54ch; font-size: 0.98rem; }
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      justify-content: center;
+      gap: 0.65rem;
       margin-top: 1.25rem;
     }
 
+    /* ---- Footer ---- */
     footer {
-      padding: 2rem 0;
+      padding: 1.75rem 0;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+    footer p { margin: 0; }
+    footer a { color: var(--muted); font-weight: 600; }
+    footer a:hover { color: var(--text); }
     #year { font-variant-numeric: tabular-nums; }
 
     /* ---- Print: never hide scroll-revealed content on paper ---- */
@@ -826,6 +1246,7 @@
       }
       .site-header { position: static; }
       .motion-progress { display: none; }
+      .hero::before, .hero::after, .contact::before { display: none; }
     }
 
     /* ---- Reduced motion: show everything, remove movement ---- */
@@ -849,21 +1270,25 @@
       }
       .motion-lift,
       .motion-press,
+      .media-lift img,
       .btn,
       .theme-toggle,
       .theme-toggle .icon,
       .brand,
       .nav-links a,
-      .nav-links a::after {
+      .nav-links a::after,
+      .hero-links a {
         transition: none;
       }
       .motion-lift:hover,
       .motion-press:active,
+      .media-lift:hover img,
       .btn:hover,
       .btn:active,
-      .theme-toggle:active {
-        transform: none;
-      }
+      .theme-toggle:active,
+      .hero-card { transform: none; }
+      .media-lift:hover img { filter: none; }
+      .motion-lift:hover { box-shadow: var(--shadow-border); }
       .motion-progress { display: none; }
       ::view-transition-old(root),
       ::view-transition-new(root) {
@@ -873,17 +1298,24 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="motion-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#top">Hatem Ben Salha</a>
+      <a class="brand" href="#top" aria-label="Hatem Ben Salha — home">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="logo logo-light" src="assets/logo-light.png" width="30" height="30" alt="">
+          <img class="logo logo-dark" src="assets/logo-dark.png" width="30" height="30" alt="">
+        </span>
+        <span class="brand-name">Hatem Ben Salha</span>
+      </a>
       <nav class="nav-menu" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -899,77 +1331,115 @@
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div data-stagger>
-          <p class="eyebrow">Mechatronics Engineering Student</p>
-          <h1>Hatem Ben Salha</h1>
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-stagger>
+          <p class="eyebrow">Mechatronics Engineering Student · INSAT</p>
+          <h1 id="hero-title">Hatem Ben Salha</h1>
+          <p class="hero-role">CAD &amp; PCB Design <span aria-hidden="true">·</span> Embedded Systems <span aria-hidden="true">·</span> Robotics</p>
+          <p class="hero-tagline">I build things that move, sense, and think.</p>
           <p class="lead">
-            <strong>I build things that move, sense, and think.</strong>
-            Mechatronics engineering student working across CAD &amp; 3D
-            printing, PCB design &amp; fabrication, and embedded programming —
-            with autonomous-robotics experience from Eurobot and a creative edge
-            in video editing and graphic design.
+            Mechatronics engineering student at INSAT in Tunis, working across
+            CAD &amp; 3D printing, PCB design &amp; fabrication, and embedded
+            systems — with Eurobot 2026 World Finals experience and a creative
+            edge in video editing and graphic design.
           </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary motion-press" href="#projects">
+              View projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn motion-press" href="Hatem_Ben_Salha_CV.pdf" download>Download CV</a>
+            <a class="btn motion-press" href="#contact">Get in touch</a>
+          </div>
+          <ul class="hero-links" aria-label="Profiles and contact">
+            <li>
+              <a href="https://github.com/Hatem-BS4" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.7.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/hatem-ben-salha-bb228a319" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hatembensalha4@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+                Email
+              </a>
+            </li>
+          </ul>
           <ul class="hero-meta">
             <li>Ariana, Tunisia</li>
             <li>INSAT — Instrumentation &amp; Industrial Maintenance</li>
             <li>CSWP — Certified SOLIDWORKS Professional</li>
-            <li>Open to internships</li>
           </ul>
-          <div class="hero-actions">
-            <a class="btn btn-primary motion-press" href="#projects">View projects</a>
-            <a class="btn motion-press" href="#contact">Get in touch</a>
-            <a class="btn motion-press" href="Hatem_Ben_Salha_CV.pdf" download>Download CV</a>
+        </div>
+
+        <div class="hero-visual reveal-scale" style="--reveal-delay: 180ms">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <figure class="hero-card">
+            <img src="assets/project-eurobot.webp" width="960" height="540" fetchpriority="high" alt="Eurobot 2026 robot — HRISSA from Aerobotix INSAT, 1st place in the national senior qualifications">
+          </figure>
+          <div class="hero-monogram" aria-hidden="true">
+            <img class="logo logo-light" src="assets/logo-light.png" width="68" height="68" alt="">
+            <img class="logo logo-dark" src="assets/logo-dark.png" width="68" height="68" alt="">
           </div>
+          <div class="hero-chip"><span class="pulse" aria-hidden="true"></span>Open to internships</div>
         </div>
       </div>
     </section>
 
-    <section class="stats-band" aria-label="Competition highlights">
-      <div class="container">
-        <dl class="stats" data-stagger>
-          <div class="stat">
-            <dt>1st</dt>
-            <dd>National Senior Qualifications, Eurobot 2026</dd>
-          </div>
-          <div class="stat">
-            <dt>2nd</dt>
-            <dd>World ranking in point accumulation</dd>
-          </div>
-          <div class="stat">
-            <dt>5th</dt>
-            <dd>Overall at the Eurobot World Finals</dd>
-          </div>
-          <div class="stat">
-            <dt>100%</dt>
-            <dd>Mission success rate with HRISSA</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
+    <!-- ============================================================ ABOUT -->
     <section id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="eyebrow reveal">Background</p>
-        <h2 id="about-title" class="reveal" style="--reveal-delay: 60ms">About me</h2>
+        <div class="section-head">
+          <p class="eyebrow reveal">Background</p>
+          <h2 id="about-title" class="reveal" style="--reveal-delay: 60ms">About me</h2>
+        </div>
         <div class="about-grid">
+          <div class="about-main">
           <div class="about-copy reveal">
             <p>
-              I'm a mechatronics engineering student passionate about CAD,
-              electronics, and autonomous robotics. I like turning complex
-              technical challenges into working prototypes — designing the parts
-              in SolidWorks, 3D printing them, designing and fabricating the
-              PCBs, and writing the firmware that brings a system to life.
+              I'm a <strong>mechatronics engineering student at INSAT</strong>
+              (National Institute of Applied Sciences and Technology) in Tunis,
+              Tunisia. My strongest side is <strong>mechanical design and
+              CAD</strong> — I'm a <strong>Certified SOLIDWORKS Professional
+              (CSWP)</strong> — and I work across hardware and software:
+              designing PCBs in KiCad, writing embedded firmware for ESP32 and
+              STM32, and 3D-printing prototypes.
             </p>
             <p>
-              I'm a strong team player with proven competitive engineering
-              experience, dedicated to developing innovative technological
-              solutions. I'm currently studying Instrumentation and Industrial
-              Maintenance at INSAT in Tunis.
+              I like turning complex technical challenges into working
+              prototypes — designing the parts in SolidWorks, 3D printing them,
+              designing and fabricating the PCBs, and writing the firmware that
+              brings a system to life. I'm a strong team player with proven
+              competitive engineering experience, currently learning ROS 2 and
+              control systems.
             </p>
+            <ul class="about-points">
+              <li><span aria-hidden="true">🔭</span>Designing custom PCBs, embedded systems and CAD models for competition robotics</li>
+              <li><span aria-hidden="true">🌱</span>Currently learning ROS 2 and control systems</li>
+              <li><span aria-hidden="true">🤝</span>Open to internships, collaborations and interesting hardware problems</li>
+              <li><span aria-hidden="true">📍</span>Based in Tunis, Tunisia</li>
+            </ul>
           </div>
+          <div class="card about-lang reveal" style="--reveal-delay: 100ms">
+            <p class="project-meta">Languages</p>
+            <ul class="lang-grid">
+              <li><strong>Arabic</strong><span>Native</span></li>
+              <li><strong>French</strong><span>Fluent</span></li>
+              <li><strong>English</strong><span>Fluent</span></li>
+              <li><strong>German</strong><span>Intermediate</span></li>
+            </ul>
+          </div>
+          </div>
+
           <div class="about-side" data-stagger>
             <article class="card motion-lift">
               <p class="project-meta">Education</p>
@@ -978,12 +1448,7 @@
                 National Institute of Applied Sciences and Technology<br>
                 Tunis, Tunisia
               </p>
-              <p class="edu-meta">Engineering Degree in Instrumentation and Industrial Maintenance · Expected graduation: Ongoing</p>
-            </article>
-            <article class="card motion-lift">
-              <p class="project-meta">Certification</p>
-              <h3>CSWP — Certified SOLIDWORKS Professional</h3>
-              <p>Dassault Systèmes — professional-level SOLIDWORKS CAD certification.</p>
+              <p class="edu-meta">Engineering degree in Instrumentation and Industrial Maintenance — Mechatronics · ongoing</p>
             </article>
             <article class="card motion-lift">
               <p class="project-meta">Beyond the lab</p>
@@ -1001,48 +1466,413 @@
       </div>
     </section>
 
-    <section id="skills" aria-labelledby="skills-title">
+    <!-- ============================================================ EUROBOT 2026 -->
+    <section id="eurobot" aria-labelledby="eurobot-title">
       <div class="container">
-        <p class="eyebrow reveal">What I do</p>
-        <h2 id="skills-title" class="reveal" style="--reveal-delay: 60ms">Skills &amp; tools</h2>
-        <div class="grid grid-4" data-stagger>
-          <article class="card motion-lift">
-            <h3>CAD &amp; 3D Printing</h3>
-            <p>3D modelling, assemblies and DFM in SolidWorks for competition robots, custom enclosures and end-use parts — 3D printed and tested.</p>
-            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">CAD</span><span class="tag">DFM</span><span class="tag">3D printing</span><span class="tag">Rapid prototyping</span></div>
-          </article>
-          <article class="card motion-lift">
-            <h3>PCB Design &amp; Fabrication</h3>
-            <p>Schematic capture, board layout in KiCad and fabrication-ready Gerber files — custom boards designed, manufactured and tested, plus hands-on diagnostics and wiring.</p>
-            <div class="tags"><span class="tag">KiCad</span><span class="tag">Schematic capture</span><span class="tag">PCB layout</span><span class="tag">PCB fabrication</span><span class="tag">Gerber files</span><span class="tag">Electronics</span></div>
-          </article>
-          <article class="card motion-lift">
-            <h3>Robotics &amp; Embedded</h3>
-            <p>Microcontroller firmware and real-time control for competition robots, with working knowledge of ROS 2.</p>
-            <div class="tags"><span class="tag">STM32</span><span class="tag">ESP32/ESP8266</span><span class="tag">Raspberry Pi</span><span class="tag">C/C++</span><span class="tag">Python</span><span class="tag">ROS 2 (learning)</span></div>
-          </article>
-          <article class="card motion-lift">
-            <h3>Creative Media</h3>
-            <p>Video editing, photography, and graphic design that make technical work clear and engaging.</p>
-            <div class="tags"><span class="tag">Video editing</span><span class="tag">Photography</span><span class="tag">Graphic design</span></div>
-          </article>
+        <div class="section-head split-head">
+          <div>
+            <p class="eyebrow reveal">Eurobot 2026 · Aerobotix INSAT</p>
+            <h2 id="eurobot-title" class="reveal" style="--reveal-delay: 60ms">National champions with team HRISSA</h2>
+          </div>
+          <p class="section-lead reveal" style="--reveal-delay: 120ms">
+            With Aerobotix INSAT we built our Eurobot 2026 robot — from CAD and
+            custom PCBs to embedded control and 3D-printed parts.
+          </p>
         </div>
-        <div class="languages reveal-fade">
-          <span class="languages-label">Languages</span>
-          <ul class="lang-list">
-            <li><strong>Arabic</strong> Native</li>
-            <li><strong>French</strong> Fluent</li>
-            <li><strong>English</strong> Fluent</li>
-            <li><strong>German</strong> Intermediate</li>
-          </ul>
+
+        <div class="eurobot-grid">
+          <figure class="eurobot-team reveal-scale">
+            <img src="assets/eurobot-team.webp" width="960" height="722" loading="lazy" alt="Team HRISSA from Aerobotix INSAT in the auditorium with the robot and the Eurobot Senior 2026 national qualification 1st place sign">
+            <figcaption>Team HRISSA — Aerobotix INSAT · Eurobot Senior 2026 national qualification, 1st place.</figcaption>
+          </figure>
+
+          <div class="eurobot-side" data-stagger>
+            <figure class="eurobot-results">
+              <img src="assets/results-strip.webp" width="960" height="195" loading="lazy" alt="Eurobot 2026 results: 1st national senior qualifications, 2nd world point accumulation, 5th overall world ranking, 100% mission success with HRISSA">
+              <figcaption class="sr-only">Eurobot 2026 results with team HRISSA: 1st in the national senior qualifications, 2nd in world point accumulation, 5th overall world ranking and 100% mission success.</figcaption>
+            </figure>
+            <article class="card eurobot-card motion-lift">
+              <p class="project-meta">HRISSA · Autonomous competition robot</p>
+              <h3>From CAD to the world finals</h3>
+              <p>
+                HRISSA represented Tunisia at the Eurobot 2026 World Finals in
+                France among 150+ teams — 1st place in the National Senior
+                Qualifications, 2nd in world point accumulation, 5th overall
+                and a 100% mission success rate.
+              </p>
+              <p>
+                I contributed across mechanical design, PCB layout, firmware
+                and the build. Our hybrid control architecture combined mission
+                planning on a Raspberry Pi 5 with real-time STM32/ESP32
+                embedded control, alongside custom PCBs, CAD and 3D-printed
+                parts.
+              </p>
+              <div class="tags">
+                <span class="tag">Eurobot 2026</span>
+                <span class="tag">STM32</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">Raspberry Pi 5</span>
+                <span class="tag">KiCad</span>
+                <span class="tag">SolidWorks</span>
+                <span class="tag">3D printing</span>
+              </div>
+              <p class="card-link">
+                <a class="inline-link" href="https://github.com/Hatem-BS4/EUROBOT-2026-PCBs" target="_blank" rel="noopener noreferrer">Explore the custom PCBs on GitHub <span aria-hidden="true">↗</span></a>
+              </p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ============================================================ SKILLS / WHAT I DO -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">What I do</p>
+          <h2 id="skills-title" class="reveal" style="--reveal-delay: 60ms">Skills &amp; tools</h2>
+          <p class="section-lead reveal" style="--reveal-delay: 120ms">
+            Design, hardware, firmware and creative media — the four sides of
+            how I take an idea from sketch to working prototype.
+          </p>
+        </div>
+
+        <div class="showcase-grid skill-grid" data-stagger>
+          <figure class="showcase media-lift">
+            <h3 class="sr-only">CAD &amp; 3D printing</h3>
+            <img src="assets/focus-cad.webp" width="800" height="410" loading="lazy" alt="CAD &amp; 3D Printing — SolidWorks, DFM, 3D printing and rapid prototyping for robots">
+            <figcaption class="sr-only">3D modelling, assemblies and DFM in SolidWorks for competition robots, custom enclosures and end-use parts — 3D printed and tested.</figcaption>
+          </figure>
+          <figure class="showcase media-lift">
+            <h3 class="sr-only">PCB design &amp; fabrication</h3>
+            <img src="assets/focus-pcb.webp" width="800" height="410" loading="lazy" alt="PCB Design &amp; Fabrication — KiCad, schematic to Gerber, custom boards from idea to fabrication">
+            <figcaption class="sr-only">Schematic capture, board layout in KiCad and fabrication-ready Gerber files — custom boards designed, manufactured and tested, plus hands-on diagnostics and wiring.</figcaption>
+          </figure>
+          <figure class="showcase media-lift">
+            <h3 class="sr-only">Embedded systems</h3>
+            <img src="assets/focus-embedded.webp" width="800" height="410" loading="lazy" alt="Embedded Systems — ESP32, STM32, C/C++, Raspberry Pi, ROS 2 (learning)">
+            <figcaption class="sr-only">Microcontroller firmware and real-time control for competition robots, with ESP32, STM32, C/C++, Raspberry Pi and ROS 2 (currently learning).</figcaption>
+          </figure>
+          <figure class="showcase media-lift">
+            <h3 class="sr-only">Creative media</h3>
+            <img src="assets/focus-creative.webp" width="800" height="410" loading="lazy" alt="Creative Media — video editing, photography and graphic design">
+            <figcaption class="sr-only">Video editing, photography and graphic design that make technical work clear and engaging.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card stack-panel reveal">
+          <div class="stack-group">
+            <span class="stack-label">CAD &amp; mechanical design</span>
+            <div class="stack-pills">
+              <span class="tech"><i style="--dot:#e03e2d"></i>SolidWorks</span>
+              <span class="tech"><i style="--dot:#94a3b8"></i>DFM</span>
+              <span class="tech"><i style="--dot:#f97316"></i>3D printing</span>
+              <span class="tech"><i style="--dot:#22c55e"></i>Rapid prototyping</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Hardware &amp; EDA</span>
+            <div class="stack-pills">
+              <span class="tech"><i style="--dot:#0e8cd6"></i>KiCad</span>
+              <span class="tech"><i style="--dot:#e7352c"></i>ESP32</span>
+              <span class="tech"><i style="--dot:#4f7cff"></i>STM32</span>
+              <span class="tech"><i style="--dot:#e7352c"></i>ESP8266</span>
+              <span class="tech"><i style="--dot:#00979d"></i>Arduino</span>
+              <span class="tech"><i style="--dot:#c51a4a"></i>Raspberry Pi</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <span class="stack-label">Languages &amp; tools</span>
+            <div class="stack-pills">
+              <span class="tech"><i style="--dot:#8a97ad"></i>C</span>
+              <span class="tech"><i style="--dot:#3b82f6"></i>C++</span>
+              <span class="tech"><i style="--dot:#eab308"></i>Python</span>
+              <span class="tech"><i style="--dot:#60a5fa"></i>ROS 2 (learning)</span>
+              <span class="tech"><i style="--dot:#f05032"></i>Git</span>
+              <span class="tech"><i style="--dot:#94a3b8"></i>Linux</span>
+            </div>
+          </div>
+          <p class="stack-note">Also: video editing · photography · graphic design</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ PROJECTS -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head split-head">
+          <div>
+            <p class="eyebrow reveal">Selected work</p>
+            <h2 id="projects-title" class="reveal" style="--reveal-delay: 60ms">Featured projects</h2>
+          </div>
+          <p class="section-lead reveal" style="--reveal-delay: 120ms">
+            Hardware, firmware and research — from competition robotics to
+            connected devices and biomechanics.
+            <a class="inline-link" href="https://github.com/Hatem-BS4" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+
+        <div class="showcase-grid projects-grid" data-stagger>
+          <!-- Eurobot 2026 custom PCBs -->
+          <article class="showcase project-card">
+            <a class="project-media media-lift" href="https://github.com/Hatem-BS4/EUROBOT-2026-PCBs" target="_blank" rel="noopener noreferrer" aria-label="Eurobot 2026 custom PCBs — open the design files on GitHub">
+              <img src="assets/project-pcbs.webp" width="800" height="480" loading="lazy" alt="Eurobot 2026 — Custom PCBs: ESP32 main, motor and servo boards in KiCad, Gerbers ready to fabricate">
+            </a>
+            <div class="project-body">
+              <p class="project-meta">Hardware · Eurobot 2026</p>
+              <h3>Eurobot 2026 — Custom PCBs</h3>
+              <p>
+                Power distribution, MOSFET and servo driver boards, ESP32 motor
+                controllers and the PAMi main controller for HRISSA — all
+                designed in KiCad with fabrication-ready Gerber files.
+              </p>
+              <div class="tags">
+                <span class="tag">KiCad</span>
+                <span class="tag">PCB layout</span>
+                <span class="tag">PCB fabrication</span>
+                <span class="tag">Gerber files</span>
+                <span class="tag">ESP32</span>
+              </div>
+              <p class="project-link">
+                <a class="inline-link" href="https://github.com/Hatem-BS4/EUROBOT-2026-PCBs" target="_blank" rel="noopener noreferrer">Design files on GitHub <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Aerobotix LED Matrix -->
+          <article class="showcase project-card">
+            <a class="project-media media-lift" href="https://github.com/Hatem-BS4/LED-MATRIX-AEROBOTIX-IMPROVED-" target="_blank" rel="noopener noreferrer" aria-label="Aerobotix LED Matrix — open the repository on GitHub">
+              <img src="assets/project-led-matrix.webp" width="800" height="480" loading="lazy" alt="Aerobotix LED Matrix — ESP32 + FastLED 34 × 7 matrix displaying EURO26, with web UI, Snake, two-phone Pong, ambient modes and an HTTP API">
+            </a>
+            <div class="project-body">
+              <p class="project-meta">Embedded · Aerobotix INSAT</p>
+              <h3>Aerobotix LED Matrix</h3>
+              <p>
+                ESP32 + FastLED controller for the club's 34 × 7 LED matrix,
+                with an embedded web UI, Snake, two-phone Pong, ambient modes
+                and an HTTP API.
+              </p>
+              <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">FastLED</span>
+                <span class="tag">C++</span>
+                <span class="tag">Web UI</span>
+                <span class="tag">HTTP API</span>
+              </div>
+              <p class="project-link">
+                <a class="inline-link" href="https://github.com/Hatem-BS4/LED-MATRIX-AEROBOTIX-IMPROVED-" target="_blank" rel="noopener noreferrer">View repository on GitHub <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+          <!-- FPV RC Car -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/project-fpv-car.webp" width="800" height="480" loading="lazy" alt="FPV RC Car — Racing Wheel Control: controller racing wheel to ESP32 to FPV RC car, with Raspberry Pi Zero 2 W live video, RFID boost pads and Wi-Fi UDP">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Internship project · Maker Skills</p>
+              <h3>FPV RC Car — Racing Wheel Control</h3>
+              <p>
+                A real RC car driven with a PC racing wheel and pedals — live
+                onboard video from a Raspberry Pi Zero 2 W, ESP32 firmware in
+                C++, a Python UDP controller and RFID "boost pads".
+              </p>
+              <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">C++</span>
+                <span class="tag">Raspberry Pi Zero 2 W</span>
+                <span class="tag">uStreamer</span>
+                <span class="tag">Python</span>
+                <span class="tag">UDP</span>
+                <span class="tag">RFID</span>
+                <span class="tag">FPV</span>
+              </div>
+              <span class="project-note">Private repo · built at Maker Skills</span>
+            </div>
+          </article>
+
+          <!-- Real-Time Air Quality Monitor -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/project-air-quality.webp" width="800" height="480" loading="lazy" alt="Real-time Air Quality Monitor: MQ135 + DHT22 sensors to ESP32 to InfluxDB, with web dashboard, Android app and email alerts">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">IoT · Personal project</p>
+              <h3>Real-Time Air Quality Monitor</h3>
+              <p>
+                ESP32 + MQ135 + DHT22 streaming indoor air-quality readings to
+                InfluxDB, with a live web dashboard, a custom Android app and
+                automated email alerts when air quality drops below healthy
+                thresholds.
+              </p>
+              <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">MQ135</span>
+                <span class="tag">DHT22</span>
+                <span class="tag">InfluxDB</span>
+                <span class="tag">Web dashboard</span>
+                <span class="tag">Android</span>
+                <span class="tag">Email alerts</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Maze-Solving Robot -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/maze-robot.webp" width="800" height="480" loading="lazy" alt="Maze-Solving Robot: live maze view and dashboard with solving method, matrix size 9 × 4 and wall distance, built with ESP32, three ultrasonic sensors, encoder motors and a custom PCB">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Robotics · Personal project</p>
+              <h3>Maze-Solving Robot</h3>
+              <p>
+                A small black robot built around an ESP32, with three
+                ultrasonic sensors, encoder motors and a custom PCB. Its
+                dashboard lets me choose the solving method, matrix size and
+                wall distance, then shows the robot's live position, path and
+                detected obstacles as it moves through the maze.
+              </p>
+              <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Ultrasonic sensors</span>
+                <span class="tag">Encoder motors</span>
+                <span class="tag">Custom PCB</span>
+                <span class="tag">Live dashboard</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lumbar Spine Finite-Element Study -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/vertebre.webp" width="800" height="480" loading="lazy" alt="Lumbar Spine Finite-Element Study — L4 vertebra reconstruction from CT with pipeline: CT to 3D Slicer segmentation, facet angles and tropism, C3D10 tetrahedral mesh, Abaqus compression FEA">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Biomechanics · Research project</p>
+              <h3>Lumbar Spine Finite-Element Study</h3>
+              <p>
+                An ongoing research project toward a parametric 3D and
+                finite-element model of the lumbar spine: CT data segmented in
+                3D Slicer, 3D facet-joint orientation (α/β angles and
+                left–right tropism), C3D10 tetrahedral meshes and compression
+                studies in Abaqus — starting with L4 and working toward an
+                intact L4–L5 model.
+              </p>
+              <div class="tags">
+                <span class="tag">3D Slicer</span>
+                <span class="tag">Abaqus</span>
+                <span class="tag">FEA</span>
+                <span class="tag">C3D10 mesh</span>
+                <span class="tag">Biomechanics</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Smart Light Switch -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/project-light-switch.webp" width="800" height="480" loading="lazy" alt="Smart Light Switch: ESP8266 wall switch linked over Wi-Fi to a classroom lighting dashboard with manual, web and remote IoT control">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">IoT · Personal project</p>
+              <h3>Smart Light Switch</h3>
+              <p>
+                An end-to-end connected home-automation lighting system
+                powered by an ESP8266, with manual and remote web/IoT control
+                of classroom lighting infrastructure to optimize energy
+                consumption.
+              </p>
+              <div class="tags">
+                <span class="tag">ESP8266</span>
+                <span class="tag">IoT</span>
+                <span class="tag">Home automation</span>
+                <span class="tag">Web control</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bluetooth Gamepad Rover -->
+          <article class="showcase project-card">
+            <div class="project-media media-lift">
+              <img src="assets/project-rover.webp" width="800" height="480" loading="lazy" alt="Bluetooth Gamepad Rover: PS3/PS4 controller to ESP32 over Bluepad32 to dual BTS7960 motor drivers, with differential drive, speed modes and joystick mix">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Embedded · Robotics</p>
+              <h3>Bluetooth Gamepad Rover</h3>
+              <p>
+                An ESP32 rover driven by a PS3/PS4 gamepad over Bluepad32, with
+                dual BTS7960 H-bridges, selectable speed modes and a
+                differential-drive joystick mix.
+              </p>
+              <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Bluepad32</span>
+                <span class="tag">BTS7960</span>
+                <span class="tag">C/C++</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CERTIFICATIONS & AWARDS -->
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Recognition</p>
+          <h2 id="awards-title" class="reveal" style="--reveal-delay: 60ms">Certifications &amp; awards</h2>
+        </div>
+        <div class="showcase-grid awards-grid" data-stagger>
+          <figure class="award showcase">
+            <div class="media-lift">
+              <img src="assets/cert-cswp.webp" width="800" height="220" loading="lazy" alt="Certification — Certified SOLIDWORKS Professional (CSWP), Dassault Systèmes">
+            </div>
+            <figcaption>
+              <h3>Certified SOLIDWORKS Professional (CSWP)</h3>
+              <p>
+                Dassault Systèmes professional-level SOLIDWORKS CAD
+                certification — the formal backbone of my strongest side:
+                mechanical design and CAD.
+              </p>
+              <div class="tags">
+                <span class="tag">SolidWorks</span>
+                <span class="tag">CAD</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="award showcase">
+            <div class="media-lift">
+              <img src="assets/award-aeroday.webp" width="800" height="220" loading="lazy" alt="Award — Winner, Aeroday 13th Edition CAD competition">
+            </div>
+            <figcaption>
+              <h3>Winner — Aeroday 13th Edition CAD competition</h3>
+              <p>
+                Modeled complex aeronautical components in SolidWorks under
+                strict competition time constraints, optimizing part geometries
+                for structural integrity, aerodynamics and Design for
+                Manufacturing (DFM).
+              </p>
+              <div class="tags">
+                <span class="tag">SolidWorks</span>
+                <span class="tag">CAD</span>
+                <span class="tag">DFM</span>
+                <span class="tag">Feb 2026</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EXPERIENCE -->
     <section id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <p class="eyebrow reveal">Where I've worked</p>
-        <h2 id="experience-title" class="reveal" style="--reveal-delay: 60ms">Experience</h2>
+        <div class="section-head">
+          <p class="eyebrow reveal">Where I've worked</p>
+          <h2 id="experience-title" class="reveal" style="--reveal-delay: 60ms">Experience</h2>
+        </div>
         <ol class="timeline" data-stagger>
           <li class="card timeline-item motion-lift">
             <div class="item-head">
@@ -1088,162 +1918,43 @@
       </div>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <p class="eyebrow reveal">Selected work</p>
-        <h2 id="projects-title" class="reveal" style="--reveal-delay: 60ms">Projects</h2>
-        <div class="grid grid-2" data-stagger>
-          <article class="card project-featured motion-lift">
-            <p class="project-meta">Competition · Aerobotix INSAT</p>
-            <h3>National Champion — Eurobot 2026</h3>
-            <p>
-              HRISSA, our autonomous robot built for Eurobot 2026, represented
-              Tunisia at the World Finals in France among 150+ teams, taking 1st
-              place in the National Senior Qualifications, 2nd in world point
-              accumulation, and 5th place overall.
-            </p>
-            <p>
-              Contributed to a hybrid control architecture combining ROS 2
-              mission planning on a Raspberry Pi 5 with real-time STM32/ESP
-              embedded control, achieving a 100% mission success rate.
-            </p>
-            <div class="tags"><span class="tag">ROS 2</span><span class="tag">STM32</span><span class="tag">Raspberry Pi 5</span><span class="tag">Eurobot</span></div>
-          </article>
-          <article class="card project-featured motion-lift">
-            <p class="project-meta">Hardware · Eurobot 2026</p>
-            <h3>Eurobot 2026 — Custom PCBs</h3>
-            <p>
-              Designed the custom circuit boards behind HRISSA: power
-              distribution, MOSFET and servo driver boards, ESP32 motor
-              controllers and a PAMi ESP32 main controller — all created in
-              KiCad with fabrication-ready Gerber files for manufacturing.
-            </p>
-            <p>
-              <a href="https://github.com/Hatem-BS4/EUROBOT-2026-PCBs" rel="noopener noreferrer">Design files on GitHub →</a>
-            </p>
-            <div class="tags"><span class="tag">KiCad</span><span class="tag">PCB design</span><span class="tag">PCB fabrication</span><span class="tag">Gerber files</span><span class="tag">ESP32</span></div>
-          </article>
-          <article class="card project-featured motion-lift">
-            <p class="project-meta">IoT · Personal professional project</p>
-            <h3>Real-Time Air Quality Monitoring System</h3>
-            <p>
-              An end-to-end IoT system for indoor environmental health: an ESP32
-              reads an MQ135 gas sensor for air quality and CO<sub>2</sub> plus a
-              DHT22 for temperature and humidity, then streams the readings over
-              Wi-Fi into InfluxDB for high-frequency time-series storage.
-            </p>
-            <p>
-              Two clients sit on top of that pipeline — a web dashboard for
-              real-time deep-dive visualization and a custom Android APK for
-              room metrics on the go — with automated email alerts that fire as
-              soon as air quality drops below healthy thresholds.
-            </p>
-            <p>
-              The interesting engineering was in the edges: tuning sensor
-              polling, shaping time-series data for fast queries, and keeping
-              hardware, database, and cross-platform clients in sync.
-            </p>
-            <div class="tags"><span class="tag">ESP32</span><span class="tag">MQ135</span><span class="tag">DHT22</span><span class="tag">InfluxDB</span><span class="tag">Web dashboard</span><span class="tag">Android</span><span class="tag">Email alerts</span><span class="tag">IoT</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">Internship project · Maker Skills</p>
-            <h3>FPV RC Car — Racing Wheel Control</h3>
-            <p>
-              A first-person-view RC car you drive from the driver's seat —
-              without being in it. A real racing wheel and pedals control the
-              car while a live video feed streams from onboard.
-            </p>
-            <p>
-              ESP32 firmware in C++ handles steering, motor control, and RFID
-              detection: drive over an RFID tag and a "boost pad" gives a
-              temporary burst of speed. A Raspberry Pi Zero 2 W streams live
-              video with uStreamer, and a Python script reads the wheel and
-              pedals and sends commands over UDP on Wi-Fi.
-            </p>
-            <p>
-              Making it all work together meant tackling power stability,
-              signal jitter, ESC arming, and end-to-end latency.
-            </p>
-            <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">uStreamer</span><span class="tag">Python</span><span class="tag">UDP</span><span class="tag">RFID</span><span class="tag">FPV</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">Robotics · Personal project</p>
-            <h3>Maze-Solving Robot</h3>
-            <p>
-              A small black robot built around an ESP32, with three ultrasonic
-              sensors, encoder motors, and a custom PCB. Its dashboard lets me
-              choose the solving method, matrix size, and wall distance, then
-              shows the robot's live position, path, and detected obstacles as
-              it moves through the maze.
-            </p>
-            <div class="tags"><span class="tag">ESP32</span><span class="tag">Ultrasonic sensors</span><span class="tag">Encoder motors</span><span class="tag">Custom PCB</span><span class="tag">Live dashboard</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">CAD competition · Feb 2026</p>
-            <h3>CAD Competition Winner — Aeroday 13th Edition</h3>
-            <p>
-              Modeled complex aeronautical components in SolidWorks under
-              strict competition time constraints, optimizing part geometries
-              for structural integrity, aerodynamics, and Design for
-              Manufacturing (DFM).
-            </p>
-            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">CAD</span><span class="tag">DFM</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">Biomechanics · Research project</p>
-            <h3>Lumbar Spine Finite-Element Study</h3>
-            <p>
-              An ongoing research project toward a parametric 3D and
-              finite-element model of the lumbar spine. From CT data, I segment
-              vertebrae in 3D Slicer, measure the 3D orientation of the facet
-              joints (α/β angles and left–right tropism), and build C3D10
-              tetrahedral meshes for compression and facet-loading studies in
-              Abaqus — starting with L4 and working toward an intact L4–L5
-              model.
-            </p>
-            <div class="tags"><span class="tag">3D Slicer</span><span class="tag">Abaqus</span><span class="tag">FEA</span><span class="tag">C3D10 mesh</span><span class="tag">Biomechanics</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">IoT · Personal project</p>
-            <h3>Smart Light Switch</h3>
-            <p>
-              End-to-end connected home-automation lighting system powered by
-              an ESP8266, with manual and remote web/IoT control of classroom
-              lighting infrastructure to optimize energy consumption.
-            </p>
-            <div class="tags"><span class="tag">ESP8266</span><span class="tag">IoT</span><span class="tag">Home automation</span></div>
-          </article>
-          <article class="card motion-lift">
-            <p class="project-meta">Embedded · Robotics</p>
-            <h3>Bluetooth-Controlled Robot</h3>
-            <p>
-              ESP32 rover driven by a PS3/PS4 gamepad over Bluepad32, with dual
-              BTS7960 H-bridges, selectable speed modes, and a differential-drive
-              joystick mix.
-            </p>
-            <div class="tags"><span class="tag">ESP32</span><span class="tag">Bluepad32</span><span class="tag">BTS7960</span><span class="tag">C/C++</span></div>
-          </article>
+    <!-- ============================================================ CONTACT -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="section-head">
+          <p class="eyebrow reveal">Say hello</p>
+          <h2 id="contact-title" class="reveal" style="--reveal-delay: 60ms">Get in touch</h2>
         </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <p class="eyebrow reveal">Say hello</p>
-        <h2 id="contact-title" class="reveal" style="--reveal-delay: 60ms">Let's build something</h2>
-        <p>Open to internships, collaborations, and interesting hardware problems — based in Ariana, Tunisia.</p>
-        <div class="contact-links">
-          <a class="btn btn-primary motion-press" href="mailto:hatembensalha4@gmail.com">Email</a>
-          <a class="btn motion-press" href="https://github.com/Hatem-BS4" rel="noopener noreferrer">GitHub</a>
-          <a class="btn motion-press" href="https://www.linkedin.com/in/hatem-ben-salha-bb228a319" rel="noopener noreferrer">LinkedIn</a>
+        <figure class="contact-cta reveal-scale">
+          <img src="assets/footer-cta.webp" width="960" height="240" loading="lazy" alt="Let's build something together — open to internships, collaborations and hardware challenges">
+        </figure>
+        <p class="contact-copy reveal-fade">
+          Open to internships, collaborations, and interesting hardware
+          problems — based in Ariana, Tunisia.
+        </p>
+        <div class="contact-links reveal-fade">
+          <a class="btn btn-primary motion-press" href="mailto:hatembensalha4@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            Email me
+          </a>
+          <a class="btn motion-press" href="https://github.com/Hatem-BS4" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.7.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn motion-press" href="https://www.linkedin.com/in/hatem-ben-salha-bb228a319" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn motion-press" href="Hatem_Ben_Salha_CV.pdf" download>Download CV</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
+    <div class="container footer-row">
       <p>© <span id="year">2026</span> Hatem Ben Salha. Built with plain HTML, CSS &amp; a little JS.</p>
+      <p><a href="#top">Back to top ↑</a></p>
     </div>
   </footer>
 
@@ -1280,7 +1991,7 @@
         if (!themeBtn) return;
         var dark = effectiveTheme() === "dark";
         themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-        if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1120" : "#ffffff");
+        if (themeMeta) themeMeta.setAttribute("content", dark ? "#070c18" : "#f2f5fb");
       }
       function setTheme(theme, persist) {
         root.dataset.theme = theme;
@@ -1334,7 +2045,7 @@
                 io.unobserve(entry.target);
               });
             },
-            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
           );
           var nodes = document.querySelectorAll(SELECTOR);
           for (var n = 0; n < nodes.length; n++) io.observe(nodes[n]);
