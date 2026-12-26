@@ -7,7 +7,7 @@ The site presents who I am, what I study, what I've built and how to reach me:
 - **About me** — mechatronics engineering student at INSAT, CSWP-certified in SOLIDWORKS
 - **Skills & tools** — CAD & 3D printing, PCB design & fabrication, embedded systems, creative media
 - **Experience** — internships and teaching
-- **Projects** — Eurobot 2026 robot & custom PCBs, air quality monitor, FPV RC car, CAD competition winning design and more
+- **Projects** — Eurobot 2026 robot & custom PCBs, air quality monitor, FPV RC car, maze-solving robot, lumbar spine finite-element study, CAD competition winning design and more
 - **Contact** — email, LinkedIn and GitHub
 - **CV** — downloadable one-page CV (`Hatem_Ben_Salha_CV.pdf`)
 
